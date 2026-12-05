@@ -49,32 +49,6 @@
                         ]
                     },
                     {
-                        "description": "Ghostty: Caps lock + D ⇒ Ctrl + D",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.mitchellh\\.ghostty$"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "h",
-                                    "modifiers": { "mandatory": ["right_command"] }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "h",
-                                        "modifiers": ["control"]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "Slack: Home/End ⇒ Cmd + Left/Right",
                         "manipulators": [
                             {
@@ -147,13 +121,15 @@
                             }
                         ]
                     },
+                    { "eval_js": "var keyCodes = [\"l\", \"semicolon\", \"period\"];\n\n({\n    description: \"Cmd + N S V ⇒ Ctrl + Shift + same key\",\n    manipulators: keyCodes.map(function (keyCode) {\n        return {\n            type: \"basic\",\n            from: { key_code: keyCode, modifiers: { mandatory: [\"command\"] } },\n            to: [{ key_code: keyCode, modifiers: [\"left_control\", \"left_shift\"] }]\n        };\n    })\n})\n" },
+                    { "eval_js": "var keyCodes = [\"i\", \"o\", \"p\", \"k\", \"l\", \"semicolon\", \"comma\", \"period\", \"slash\"];\n\n({\n    description: \"Caps lock + C R L T N S W V Z ⇒ Command + same key\",\n    manipulators: keyCodes.map(function (keyCode) {\n        return {\n            type: \"basic\",\n            from: { key_code: keyCode, modifiers: { mandatory: [\"right_control\"] } },\n            to: [{ key_code: keyCode, modifiers: [\"left_command\"] }]\n        };\n    })\n})\n" },
                     {
                         "description": "Caps lock + Delete ⇒ Delete word",
                         "manipulators": [
                             {
                                 "from": {
                                     "key_code": "delete_or_backspace",
-                                    "modifiers": { "mandatory": ["right_command"] }
+                                    "modifiers": { "mandatory": ["right_control"] }
                                 },
                                 "to": [
                                     {
@@ -166,7 +142,7 @@
                             {
                                 "from": {
                                     "key_code": "delete_forward",
-                                    "modifiers": { "mandatory": ["right_command"] }
+                                    "modifiers": { "mandatory": ["right_control"] }
                                 },
                                 "to": [
                                     {
@@ -184,7 +160,7 @@
                             {
                                 "from": {
                                     "key_code": "left_arrow",
-                                    "modifiers": { "mandatory": ["right_command"] }
+                                    "modifiers": { "mandatory": ["right_control"] }
                                 },
                                 "to": [
                                     {
@@ -197,30 +173,12 @@
                             {
                                 "from": {
                                     "key_code": "right_arrow",
-                                    "modifiers": { "mandatory": ["right_command"] }
+                                    "modifiers": { "mandatory": ["right_control"] }
                                 },
                                 "to": [
                                     {
                                         "key_code": "right_arrow",
                                         "modifiers": ["option"]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
-                        "description": "Caps lock + H ⇒ Raycast",
-                        "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "j",
-                                    "modifiers": { "mandatory": ["right_command"] }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "j",
-                                        "modifiers": ["control", "option", "shift"]
                                     }
                                 ],
                                 "type": "basic"
@@ -246,12 +204,12 @@
                         ]
                     },
                     {
-                        "description": "Option + L ⇒ Lock Screen",
+                        "description": "Right Cmd + L ⇒ Lock Screen",
                         "manipulators": [
                             {
                                 "from": {
                                     "key_code": "p",
-                                    "modifiers": { "mandatory": ["option"] }
+                                    "modifiers": { "mandatory": ["right_command"] }
                                 },
                                 "to": [
                                     {
@@ -433,12 +391,12 @@
                     },
                     "simple_modifications": [
                         {
-                            "from": { "key_code": "left_option" },
-                            "to": [{ "key_code": "left_command" }]
-                        },
-                        {
                             "from": { "key_code": "left_command" },
                             "to": [{ "key_code": "left_option" }]
+                        },
+                        {
+                            "from": { "key_code": "left_option" },
+                            "to": [{ "key_code": "left_command" }]
                         },
                         {
                             "from": { "key_code": "right_option" },
@@ -506,7 +464,7 @@
                 },
                 {
                     "from": { "key_code": "caps_lock" },
-                    "to": [{ "key_code": "right_command" }]
+                    "to": [{ "key_code": "right_control" }]
                 },
                 {
                     "from": { "key_code": "pause" },
