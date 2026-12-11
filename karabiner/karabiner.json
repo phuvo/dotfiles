@@ -49,25 +49,17 @@
                         ]
                     },
                     {
-                        "description": "Ghostty: Caps lock + D ⇒ Ctrl + D",
+                        "description": "Option + C ⇒ *",
                         "manipulators": [
                             {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.mitchellh\\.ghostty$"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
                                 "from": {
-                                    "key_code": "h",
-                                    "modifiers": { "mandatory": ["right_command"] }
+                                    "key_code": "i",
+                                    "modifiers": { "mandatory": ["option"] }
                                 },
                                 "to": [
                                     {
-                                        "key_code": "h",
-                                        "modifiers": ["control"]
+                                        "key_code": "8",
+                                        "modifiers": ["left_shift"]
                                     }
                                 ],
                                 "type": "basic"
@@ -122,38 +114,12 @@
                         ]
                     },
                     {
-                        "description": "Codex: Cmd-S ⇒ Ctrl-S",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^com\\.openai\\.codex$"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "semicolon",
-                                    "modifiers": { "mandatory": ["command"] }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "semicolon",
-                                        "modifiers": ["control"]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "Caps lock + Delete ⇒ Delete word",
                         "manipulators": [
                             {
                                 "from": {
                                     "key_code": "delete_or_backspace",
-                                    "modifiers": { "mandatory": ["right_command"] }
+                                    "modifiers": { "mandatory": ["right_control"] }
                                 },
                                 "to": [
                                     {
@@ -166,7 +132,7 @@
                             {
                                 "from": {
                                     "key_code": "delete_forward",
-                                    "modifiers": { "mandatory": ["right_command"] }
+                                    "modifiers": { "mandatory": ["right_control"] }
                                 },
                                 "to": [
                                     {
@@ -184,7 +150,7 @@
                             {
                                 "from": {
                                     "key_code": "left_arrow",
-                                    "modifiers": { "mandatory": ["right_command"] }
+                                    "modifiers": { "mandatory": ["right_control"] }
                                 },
                                 "to": [
                                     {
@@ -197,7 +163,7 @@
                             {
                                 "from": {
                                     "key_code": "right_arrow",
-                                    "modifiers": { "mandatory": ["right_command"] }
+                                    "modifiers": { "mandatory": ["right_control"] }
                                 },
                                 "to": [
                                     {
@@ -210,19 +176,22 @@
                         ]
                     },
                     {
-                        "description": "Caps lock + H ⇒ Raycast",
+                        "description": "Option + F1/F2 ⇒ -/+ brightness",
                         "manipulators": [
                             {
                                 "from": {
-                                    "key_code": "j",
-                                    "modifiers": { "mandatory": ["right_command"] }
+                                    "key_code": "f1",
+                                    "modifiers": { "mandatory": ["option"] }
                                 },
-                                "to": [
-                                    {
-                                        "key_code": "j",
-                                        "modifiers": ["control", "option", "shift"]
-                                    }
-                                ],
+                                "to": [{ "consumer_key_code": "display_brightness_decrement" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "f2",
+                                    "modifiers": { "mandatory": ["option"] }
+                                },
+                                "to": [{ "consumer_key_code": "display_brightness_increment" }],
                                 "type": "basic"
                             }
                         ]
@@ -246,12 +215,12 @@
                         ]
                     },
                     {
-                        "description": "Option + L ⇒ Lock Screen",
+                        "description": "Right Cmd + L ⇒ Lock Screen",
                         "manipulators": [
                             {
                                 "from": {
                                     "key_code": "p",
-                                    "modifiers": { "mandatory": ["option"] }
+                                    "modifiers": { "mandatory": ["right_command"] }
                                 },
                                 "to": [
                                     {
@@ -264,16 +233,13 @@
                         ]
                     },
                     {
-                        "description": "Option + C ⇒ *",
+                        "description": "Insert ⇒ Shift + Enter",
                         "manipulators": [
                             {
-                                "from": {
-                                    "key_code": "i",
-                                    "modifiers": { "mandatory": ["option"] }
-                                },
+                                "from": { "key_code": "insert" },
                                 "to": [
                                     {
-                                        "key_code": "8",
+                                        "key_code": "return_or_enter",
                                         "modifiers": ["left_shift"]
                                     }
                                 ],
@@ -299,8 +265,9 @@
                             }
                         ]
                     },
+                    { "eval_js": "var keyCodes = [\"l\", \"semicolon\", \"period\"];\n\n({\n    description: \"Left Cmd + N S V ⇒ Ctrl + Shift + same key\",\n    manipulators: keyCodes.map(function (keyCode) {\n        return {\n            type: \"basic\",\n            from: { key_code: keyCode, modifiers: { mandatory: [\"left_command\"] } },\n            to: [{ key_code: keyCode, modifiers: [\"left_control\", \"left_shift\"] }]\n        };\n    })\n})\n" },
                     {
-                        "description": "Ctrl + Shift + K/O/P ⇒ Cmd + Shift + K/O/P",
+                        "description": "Ctrl + Shift + K O P ⇒ Cmd + Shift + same key",
                         "manipulators": [
                             {
                                 "from": {
@@ -339,42 +306,6 @@
                                         "modifiers": ["left_command", "left_shift"]
                                     }
                                 ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
-                        "description": "Insert ⇒ Shift + Enter",
-                        "manipulators": [
-                            {
-                                "from": { "key_code": "insert" },
-                                "to": [
-                                    {
-                                        "key_code": "return_or_enter",
-                                        "modifiers": ["left_shift"]
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
-                        "description": "Option + F1/F2 ⇒ Decrease/increase brightness",
-                        "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "f1",
-                                    "modifiers": { "mandatory": ["option"] }
-                                },
-                                "to": [{ "consumer_key_code": "display_brightness_decrement" }],
-                                "type": "basic"
-                            },
-                            {
-                                "from": {
-                                    "key_code": "f2",
-                                    "modifiers": { "mandatory": ["option"] }
-                                },
-                                "to": [{ "consumer_key_code": "display_brightness_increment" }],
                                 "type": "basic"
                             }
                         ]
@@ -433,12 +364,12 @@
                     },
                     "simple_modifications": [
                         {
-                            "from": { "key_code": "left_option" },
-                            "to": [{ "key_code": "left_command" }]
-                        },
-                        {
                             "from": { "key_code": "left_command" },
                             "to": [{ "key_code": "left_option" }]
+                        },
+                        {
+                            "from": { "key_code": "left_option" },
+                            "to": [{ "key_code": "left_command" }]
                         },
                         {
                             "from": { "key_code": "right_option" },
@@ -506,7 +437,7 @@
                 },
                 {
                     "from": { "key_code": "caps_lock" },
-                    "to": [{ "key_code": "right_command" }]
+                    "to": [{ "key_code": "right_control" }]
                 },
                 {
                     "from": { "key_code": "pause" },

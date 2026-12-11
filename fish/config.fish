@@ -6,7 +6,6 @@ set -q CODEARTIFACT_AUTH_TOKEN; or set -gx CODEARTIFACT_AUTH_TOKEN ''
 eval (/opt/homebrew/bin/brew shellenv)
 
 if status is-interactive
-    bind super-s forward-char
     bind ctrl-s forward-char
     bind alt-s nextd-or-forward-word
     bind super-r history-pager
