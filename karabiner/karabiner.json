@@ -293,6 +293,7 @@
                             }
                         ]
                     },
+                    { "eval_js": "var dvorak = { F: 'y', L: 'p', T: 'k', W: 'comma', Z: 'slash' };\nvar keys = Object.keys(dvorak);\n({\n  description: 'Ctrl + ' + keys.join(' ') + ' ⇒ Cmd + same key',\n  manipulators: keys.map(function (letter) {\n    var key = dvorak[letter];\n    return {\n      type: 'basic',\n      from: { key_code: key, modifiers: { mandatory: ['control'] } },\n      to: [{ key_code: key, modifiers: ['left_command'] }]\n    };\n  })\n});" },
                     {
                         "description": "Ctrl + Shift + K O P ⇒ Cmd + Shift + same key",
                         "manipulators": [
